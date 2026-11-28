@@ -132,7 +132,11 @@ def clean_speech_text(text: str) -> str:
 def parse_json_safe(raw: str) -> dict:
     txt = (raw or "").strip()
     if txt.startswith("```"):
-        txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.S)
+        txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.S).strip()
+    start = txt.find("{")
+    end = txt.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        txt = txt[start:end + 1]
     return json.loads(txt)
 
 
@@ -186,7 +190,6 @@ async def lesson(a: Ask):
             model=MODEL,
             contents=[SYSTEM, *parts],
             config=types.GenerateContentConfig(
-                response_mime_type="application/json",
                 temperature=0.5,
             ),
         )
@@ -208,7 +211,6 @@ async def doubt(d: DoubtAsk):
             model=MODEL,
             contents=[DOUBT_SYSTEM, prompt],
             config=types.GenerateContentConfig(
-                response_mime_type="application/json",
                 temperature=0.5,
             ),
         )
