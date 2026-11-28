@@ -21,7 +21,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+client = genai.Client(     api_key=os.environ["GEMINI_API_KEY"],     http_options=types.HttpOptions(api_version="v1beta"), )
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 VOICE = os.getenv("VOICE", "hi-IN-SwaraNeural")  # Default: Real Indian Lady Teacher
 DID = os.getenv("DID_API_KEY")                   # Optional: real teacher video
